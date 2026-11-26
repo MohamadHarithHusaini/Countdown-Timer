@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Countdown Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ SETUP PAGE ============ -->
+  <div id="setup">
+    <header class="topbar">
+      <h1>Countdown Timer</h1>
+      <div class="duration">
+        <label>Duration</label>
+        <input id="dur-h" type="number" min="0" max="23" value="0" aria-label="Hours"><span>h</span>
+        <input id="dur-m" type="number" min="0" max="59" value="5" aria-label="Minutes"><span>m</span>
+        <input id="dur-s" type="number" min="0" max="59" value="0" aria-label="Seconds"><span>s</span>
+      </div>
+      <button id="btn-start" class="primary">▶ Start countdown</button>
+    </header>
+
+    <main class="layout">
+      <aside id="panel" class="panel"></aside>
+
+      <section class="preview-wrap">
+        <div class="preview-tools">
+          <div class="seg" role="tablist">
+            <button data-pv="run" class="on">Countdown view</button>
+            <button data-pv="end">End screen view</button>
+          </div>
+          <span class="hint">Tip: drag items in the preview to move them.</span>
+        </div>
+        <div id="preview" class="stage preview"></div>
+
+        <div class="file-tools">
+          <button id="btn-export">Export design</button>
+          <label class="btn">Import design<input id="file-import" type="file" accept=".json,application/json" hidden></label>
+          <button id="btn-reset" class="danger">Reset to default</button>
+          <span id="save-state" class="muted"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ DISPLAY (FULL SCREEN) ============ -->
+  <div id="display" hidden>
+    <div id="live" class="stage live"></div>
+    <div id="controls" class="controls">
+      <button id="c-pause">Pause</button>
+      <button id="c-reset">Restart</button>
+      <button id="c-full">Full screen</button>
+      <button id="c-exit">Exit</button>
+      <span class="muted keys">Space pause · R restart · F full screen · Esc exit</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
